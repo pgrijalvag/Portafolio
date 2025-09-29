@@ -2,37 +2,45 @@
 import "@//styles/global.css";
 
 const links = [
-  { href: "#about",  text: "Sobre mí" },
-  { href: "#work",  text: "Experiencia" },
-  { href: "#contact",  text: "Contacto" },
+  { href: "#about", text: "Sobre mí" },
+  { href: "#work", text: "Experiencia" },
+  { href: "#contact", text: "Contacto" },
 ];
 
 const linkClass =
-  "px-6 py-3 hover:bg-white/10 transition-colors duration-150 ease-in rounded-md font-mono font-bold flex gap-1";
-
+  "px-2 py-2 rounded-md flex gap-1 hover:bg-white/10 transition-colors duration-150 ease-in font-mono font-bold";
 ---
 
-<nav class="bg-[#1E1B29] text-white px-6 py-4 flex items-center justify-between">
-  <!-- Logo -->
-  <div class="text-2xl font-bold font-dev">MiPortafolio</div>
+<nav
+  class="text-white sticky top-0 px-2 py-4 flex flex-col items-center justify-between md:flex-row md:gap-2 w-full bg-purple-steel-950"
+>
+  <div class="flex flex-row w-full justify-around items-center align-center">
+    <!-- Logo -->
+    <div class="text-2xl font-bold font-dev">Portafolio Web</div>
+
+    <!-- Botón móvil -->
+    <button
+      id="nav-menu__button"
+      class="md:hidden text-2xl px-3 py-2 rounded-md hover:bg-white/10 transition"
+    >
+      ☰
+    </button>
+  </div>
 
   <!-- Links -->
-  <ul class="hidden md:flex gap-3 items-center whitespace-nowrap">
-    {links.map(link => (
-      <li>
-        <a href={link.href} class={linkClass}>
-          {link.text}
-        </a>
-      </li>
-    ))}
-
-   
+  <ul
+    id="nav-links__container"
+    class="nav-links__container hidden md:flex md:flex-row w-full justify-center p-2 gap-4 items-center  whitespace-nowrap">
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href} class={linkClass}>
+            {link.text}
+          </a>
+        </li>
+      ))
+    }
   </ul>
-
-  <!-- Botón móvil -->
-  <button class="md:hidden text-2xl px-3 py-2 rounded-md hover:bg-white/10 transition">
-    ☰
-  </button>
 </nav>
 
 <script>
@@ -40,4 +48,64 @@ const linkClass =
     e.preventDefault();
     console.log("Descargando CV...");
   });
+
+  if (typeof window !== "undefined") {
+    const initNav = () => {
+      const button = document.getElementById(
+        "nav-menu__button"
+      ) as HTMLButtonElement | null;
+
+      const navLinks = document.getElementById(
+        "nav-links__container"
+      ) as HTMLElement | null;
+
+      const socialsContainer = document.getElementById(
+        "socials__container"
+      ) as HTMLElement | null;
+
+      if (
+        !button ||
+        !navLinks ||
+        !socialsContainer ||
+        button.dataset.navAttached
+      )
+        return;
+
+      const setOpen = (open: boolean) => {
+        navLinks.classList.toggle("hidden", !open);
+
+        navLinks.classList.toggle("flex", open);
+
+        socialsContainer.classList.toggle("hidden", !open);
+
+        socialsContainer.classList.toggle("flex", open);
+
+        button.setAttribute("aria-expanded", String(open));
+      };
+
+      const isOpen = () =>
+        !navLinks.classList.contains("hidden") ||
+        !socialsContainer.classList.contains("hidden");
+
+      button.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        setOpen(!isOpen());
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!(e.target instanceof Node)) return;
+
+        if (isOpen() && !navLinks.contains(e.target) && e.target !== button)
+          setOpen(false);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isOpen()) setOpen(false);
+      });
+      button.dataset.navAttached = "true";
+    };
+
+    document.addEventListener("DOMContentLoaded", initNav, { once: true });
+  }
 </script>

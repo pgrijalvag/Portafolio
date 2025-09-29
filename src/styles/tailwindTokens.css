@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent-cyan: #06b6d4;
+  --color-accent-meadow: #10b981;
+
+  --color-purple-steel-50: #f3f4fa;
+  --color-purple-steel-100: #e9eaf6; /* Dark Text - Light Background */
+  --color-purple-steel-200: #d6d7ef; /*Dark Accents?*/
+  --color-purple-steel-300: #bdbee4; /* Alt Light Background */
+  --color-purple-steel-400: #a5a2d7; /* Light Shadow */
+  --color-purple-steel-500: #938bc9; /* Light Border? */
+  --color-purple-steel-600: #8173b8; /* Dark Border? */
+  --color-purple-steel-700: #7061a1; /* Dark Shadow */
+  --color-purple-steel-800: #5b5083; /* Alt Dark Background */
+  --color-purple-steel-900: #4d456a; /* Light Accents? */
+  --color-purple-steel-950: #1e1b29; /* Light Text - Dark Background */
+}
+
+.primary-button {
+  @apply px-6 py-2 border-2 rounded-md
+  transition-all duration-300 ease-in
+  text-purple-steel-100 text-center
+  hover:bg-white hover:text-purple-steel-950 
+  border-white;
+}

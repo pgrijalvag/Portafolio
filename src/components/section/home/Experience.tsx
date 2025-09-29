@@ -36,7 +36,7 @@ export default function Experience() {
     const [active, setActive] = useState(0);
 
     return (
-        <section id="work" className="min-h-screen bg-[#1E1B29] flex items-center justify-center">
+        <section id="work" className="min-h-screen flex items-center justify-center">
             <div className="max-w-4xl w-full text-center">
                 <h2 className="text-3xl sm:text-4xl font-bold text-white font-mono mb-10">
                     <span className="text-gray-200">02.</span> Experiencia
@@ -52,8 +52,8 @@ export default function Experience() {
                                     className={`px-4 py-2 text-left w-full border-l-2 transition 
                                         ${
                                             active === i
-                                                ? 'text-[#06B6D4] border-[#06B6D4] bg-white/5'
-                                                : 'border-transparent hover:text-white hover:bg-white/5'
+                                                ? 'text-accent-cyan border-accent-cyan bg-purple-steel-200/5'
+                                                : 'border-transparent hover:text-white hover:bg-accent-cyan/5'
                                         }`}
                                 >
                                     {job.company}
@@ -65,13 +65,13 @@ export default function Experience() {
                     {/* Detalle del trabajo */}
                     <div className="flex-1 text-gray-200 flex flex-col justify-center md:text-left text-center">
                         <h3 className="text-xl font-bold text-white">
-                            {jobs[active].role} <span className="text-[#06B6D4]">@ {jobs[active].company}</span>
+                            {jobs[active].role} <span className="text-accent-cyan">@ {jobs[active].company}</span>
                         </h3>
                         <p className="text-sm text-gray-400 mb-4">{jobs[active].period}</p>
                         <ul className="list-none space-y-3">
                             {jobs[active].details.map((d, idx) => (
                                 <li key={idx} className="flex items-start gap-2">
-                                    <span className="text-[#10B981]">▹</span>
+                                    <span className="text-accent-meadow">▹</span>
                                     <span>{d}</span>
                                 </li>
                             ))}
